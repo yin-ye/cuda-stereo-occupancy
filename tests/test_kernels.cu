@@ -4,6 +4,7 @@
 
 #include <cmath>
 #include <cstring>
+#include <string>
 
 #include "cpu_reference/cpu_reference.hpp"
 #include "mapping/occupancy.hpp"
@@ -82,7 +83,12 @@ TEST_P(StereoGpuTest, EveryStageMatchesCpuExactly) {
 
 INSTANTIATE_TEST_SUITE_P(Configs, StereoGpuTest,
                          ::testing::Values(Case{64, 4, 96, 48}, Case{64, 8, 131, 57},  // odd sizes
-                                           Case{128, 8, 200, 64}, Case{256, 8, 300, 40}));
+                                           Case{128, 8, 200, 64}, Case{256, 8, 300, 40}),
+                         [](const ::testing::TestParamInfo<Case>& info) {
+                             const Case& c = info.param;
+                             return "D" + std::to_string(c.max_disp) + "_paths" + std::to_string(c.paths) + "_" +
+                                    std::to_string(c.w) + "x" + std::to_string(c.h);
+                         });
 
 TEST(StereoGpu, RecoversShiftedPlane) {
     if (!cudaDeviceAvailable()) GTEST_SKIP() << "no CUDA device";
