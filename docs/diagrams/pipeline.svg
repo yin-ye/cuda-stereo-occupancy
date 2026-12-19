@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" width="1240" height="600" role="img">
+<defs><marker id="ah-10b981" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker><marker id="ah-94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker><marker id="ah-f97316" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f97316"/></marker></defs>
+<rect x="1" y="1" width="1238" height="598" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="32" y="44" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#1e293b">cuda-stereo-occupancy: from two images to a map</text>
+<text x="32" y="68" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#64748b">Every stage is a CUDA kernel. Sizes are for one KITTI pair (1242×375) with 128 disparities.</text>
+<rect x="190" y="96" width="1020" height="400" rx="16" fill="#f6fefb" stroke="#10b981" stroke-width="1.5" stroke-dasharray="7 5" opacity="1"/>
+<text x="1192" y="122" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#065f46" font-weight="600" text-anchor="end" xml:space="preserve">GPU (one CUDA stream)</text>
+<rect x="30" y="130" width="130" height="48" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" opacity="1"/>
+<text x="95.0" y="158.55" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7c2d12" font-weight="600" text-anchor="middle" xml:space="preserve">left.png</text>
+<rect x="30" y="186" width="130" height="48" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" opacity="1"/>
+<text x="95.0" y="214.55" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7c2d12" font-weight="600" text-anchor="middle" xml:space="preserve">right.png</text>
+<rect x="215" y="140" width="200" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="315.0" y="171.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">Census 9×7</text>
+<text x="315.0" y="188.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">shared-memory tile</text>
+<text x="315.0" y="205.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">62-bit descriptor / pixel</text>
+<rect x="455" y="140" width="210" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="560.0" y="171.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">Matching cost</text>
+<text x="560.0" y="188.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">popcount(L XOR R[x−d])</text>
+<text x="560.0" y="205.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">cost volume 59.6 MB u8</text>
+<rect x="705" y="140" width="220" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="815.0" y="171.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">SGM aggregation</text>
+<text x="815.0" y="188.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">8 path directions</text>
+<text x="815.0" y="205.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">1 warp per path, 0 syncs</text>
+<rect x="965" y="140" width="220" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" opacity="1"/>
+<text x="1075.0" y="179.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#334155" font-weight="600" text-anchor="middle" xml:space="preserve">Sum of paths</text>
+<text x="1075.0" y="196.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">S(p, d), 119 MB u16</text>
+<rect x="965" y="270" width="220" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="1075.0" y="301.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">Winner takes all</text>
+<text x="1075.0" y="318.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">uniqueness test</text>
+<text x="1075.0" y="335.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">+ sub-pixel parabola</text>
+<rect x="705" y="270" width="220" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="815.0" y="301.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">Left-right check</text>
+<text x="815.0" y="318.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">dR from the same S</text>
+<text x="815.0" y="335.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">|dL − dR| ≤ 1</text>
+<rect x="455" y="270" width="210" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="560.0" y="309.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">3×3 median</text>
+<text x="560.0" y="326.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">valid neighbours only</text>
+<rect x="215" y="270" width="200" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" opacity="1"/>
+<text x="315.0" y="309.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#334155" font-weight="600" text-anchor="middle" xml:space="preserve">Disparity</text>
+<text x="315.0" y="326.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">float, −1 = rejected</text>
+<rect x="215" y="400" width="200" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="315.0" y="431.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">Reproject</text>
+<text x="315.0" y="448.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">Z = f·B / d</text>
+<text x="315.0" y="465.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">fused with the vote</text>
+<rect x="455" y="400" width="210" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="560.0" y="431.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">Vote into grid</text>
+<text x="560.0" y="448.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">atomicAdd per cell</text>
+<text x="560.0" y="465.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">road vs obstacle height</text>
+<rect x="705" y="400" width="220" height="84" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" opacity="1"/>
+<text x="815.0" y="431.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">Classify cells</text>
+<text x="815.0" y="448.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">free / occupied / unknown</text>
+<text x="815.0" y="465.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle" xml:space="preserve">400×400 × 10 cm</text>
+<line x1="160" y1="154" x2="211" y2="172.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#ah-94a3b8)"/>
+<line x1="160" y1="210" x2="211" y2="192.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#ah-94a3b8)"/>
+<line x1="415" y1="182.0" x2="451" y2="182.0" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="665" y1="182.0" x2="701" y2="182.0" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="925" y1="182.0" x2="961" y2="182.0" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="1075.0" y1="224" x2="1075.0" y2="266" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="965" y1="312.0" x2="929" y2="312.0" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="705" y1="312.0" x2="669" y2="312.0" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="455" y1="312.0" x2="419" y2="312.0" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="315.0" y1="354" x2="315.0" y2="396" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="415" y1="442.0" x2="451" y2="442.0" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<line x1="665" y1="442.0" x2="701" y2="442.0" stroke="#10b981" stroke-width="2" marker-end="url(#ah-10b981)"/>
+<rect x="30" y="288" width="130" height="48" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" opacity="1"/>
+<text x="95.0" y="316.55" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7c2d12" font-weight="600" text-anchor="middle" xml:space="preserve">disparity.png</text>
+<rect x="30" y="418" width="130" height="48" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" opacity="1"/>
+<text x="95.0" y="446.55" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7c2d12" font-weight="600" text-anchor="middle" xml:space="preserve">cloud.ply</text>
+<rect x="985" y="418" width="180" height="48" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" opacity="1"/>
+<text x="1075.0" y="446.55" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7c2d12" font-weight="600" text-anchor="middle" xml:space="preserve">occupancy.png</text>
+<line x1="215" y1="312.0" x2="164" y2="312.0" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah-f97316)"/>
+<line x1="215" y1="442.0" x2="164" y2="442.0" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah-f97316)"/>
+<line x1="925" y1="442.0" x2="981" y2="442.0" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah-f97316)"/>
+<rect x="40" y="529" width="14" height="14" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" opacity="1"/>
+<text x="60" y="541" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">CPU / files</text>
+<rect x="146.6" y="529" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" opacity="1"/>
+<text x="166.6" y="541" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">CUDA kernel</text>
+<rect x="253.2" y="529" width="14" height="14" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/>
+<text x="273.2" y="541" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">buffer</text>
+<text x="40" y="572" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve" font-style="italic">Dashed arrows are optional downloads to the host, after the pair is finished. Nothing in between waits for the CPU.</text>
+</svg>

@@ -1,0 +1,26 @@
+# GitHub-hosted runners have no GPU: CI compiles every CUDA kernel and runs the
+# CPU tests. The GPU-vs-CPU tests skip themselves; run them locally with ctest.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: nvidia/cuda:12.6.3-devel-ubuntu24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            cmake g++ make libgtest-dev libopencv-dev
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES="80;89"
+      - name: Build
+        run: cmake --build build -j
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

@@ -1,0 +1,13 @@
+build/
+build-*/
+cmake-build-*/
+.vs/
+.vscode/
+.idea/
+compile_commands.json
+
+data/
+out/
+*.ply
+*.nsys-rep
+*.ncu-rep

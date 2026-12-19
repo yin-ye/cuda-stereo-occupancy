@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 540" width="1240" height="540" role="img">
+<defs><marker id="ah-10b981" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker><marker id="ah-8b5cf6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b5cf6"/></marker></defs>
+<rect x="1" y="1" width="1238" height="538" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="32" y="44" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#1e293b">SGM aggregation: one warp per path</text>
+<text x="32" y="68" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#64748b">Eight directional passes, each a dynamic-programming sweep. The sum of all eight approximates a 2D smoothness prior.</text>
+<text x="40" y="118" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start" xml:space="preserve">1  Eight path directions</text>
+<text x="40" y="138" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">each is its own kernel launch, adding into S</text>
+<line x1="50.0" y1="290.0" x2="144.0" y2="290.0" stroke="#10b981" stroke-width="2.2" marker-end="url(#ah-10b981)"/>
+<line x1="85.1471862576143" y1="205.1471862576143" x2="151.61522368914976" y2="271.6152236891498" stroke="#8b5cf6" stroke-width="2.2" marker-end="url(#ah-8b5cf6)"/>
+<line x1="170.0" y1="170.0" x2="170.0" y2="264.0" stroke="#10b981" stroke-width="2.2" marker-end="url(#ah-10b981)"/>
+<line x1="254.8528137423857" y1="205.1471862576143" x2="188.38477631085024" y2="271.6152236891498" stroke="#8b5cf6" stroke-width="2.2" marker-end="url(#ah-8b5cf6)"/>
+<line x1="290.0" y1="290.0" x2="196.0" y2="290.0" stroke="#10b981" stroke-width="2.2" marker-end="url(#ah-10b981)"/>
+<line x1="254.8528137423857" y1="374.8528137423857" x2="188.38477631085024" y2="308.3847763108502" stroke="#8b5cf6" stroke-width="2.2" marker-end="url(#ah-8b5cf6)"/>
+<line x1="170.00000000000003" y1="410.0" x2="170.0" y2="316.0" stroke="#10b981" stroke-width="2.2" marker-end="url(#ah-10b981)"/>
+<line x1="85.14718625761432" y1="374.8528137423857" x2="151.61522368914976" y2="308.3847763108502" stroke="#8b5cf6" stroke-width="2.2" marker-end="url(#ah-8b5cf6)"/>
+<circle cx="170" cy="290" r="16" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+<text x="170" y="295" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#7c2d12" font-weight="700" text-anchor="middle" xml:space="preserve">p</text>
+<rect x="40" y="459" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" opacity="1"/>
+<text x="60" y="471" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">4-path mode</text>
+<rect x="146.6" y="459" width="14" height="14" rx="3" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" opacity="1"/>
+<text x="166.6" y="471" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">+ diagonals (8)</text>
+<text x="350" y="118" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start" xml:space="preserve">2  Recurrence along a path r</text>
+<rect x="350" y="136" width="420" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/>
+<text x="366" y="164" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#1e293b" font-weight="500" text-anchor="start" xml:space="preserve">L(p,d) = C(p,d) + min( L(p−r, d),</text>
+<text x="366" y="185" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#1e293b" font-weight="500" text-anchor="start" xml:space="preserve">                      L(p−r, d±1) + P1,</text>
+<text x="366" y="206" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#1e293b" font-weight="500" text-anchor="start" xml:space="preserve">                      min_k L(p−r, k) + P2 )</text>
+<text x="366" y="227" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#1e293b" font-weight="500" text-anchor="start" xml:space="preserve">         − min_k L(p−r, k)</text>
+<text x="366" y="248" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#1e293b" font-weight="500" text-anchor="start" xml:space="preserve"></text>
+<text x="366" y="269" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#1e293b" font-weight="500" text-anchor="start" xml:space="preserve">S(p,d) = Σ over directions of L(p,d)</text>
+<text x="350" y="314" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">P1 = 10 allows small slopes, P2 = 120 penalises jumps.</text>
+<text x="350" y="332" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">Subtracting the previous minimum keeps values in uint16.</text>
+<text x="350" y="364" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start" xml:space="preserve">Paths are independent → one warp each:</text>
+<text x="350" y="384" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">375 warps for a row pass, 1242 for a column pass,</text>
+<text x="350" y="402" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">1616 for each diagonal pass (KITTI size).</text>
+<text x="820" y="118" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start" xml:space="preserve">3  Inside one step: 32 lanes × 4 disparities</text>
+<text x="820" y="180" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">lane 0</text>
+<rect x="880.0" y="158" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="912.4" y="179" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=0</text>
+<rect x="948.8" y="158" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="981.1999999999999" y="179" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=1</text>
+<rect x="1017.6" y="158" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="1050.0" y="179" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=2</text>
+<rect x="1086.4" y="158" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="1118.8000000000002" y="179" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=3</text>
+<text x="820" y="252" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">lane 1</text>
+<rect x="880.0" y="230" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="912.4" y="251" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=4</text>
+<rect x="948.8" y="230" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="981.1999999999999" y="251" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=5</text>
+<rect x="1017.6" y="230" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="1050.0" y="251" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=6</text>
+<rect x="1086.4" y="230" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="1118.8000000000002" y="251" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=7</text>
+<text x="820" y="324" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">lane 2</text>
+<rect x="880.0" y="302" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="912.4" y="323" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=8</text>
+<rect x="948.8" y="302" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="981.1999999999999" y="323" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=9</text>
+<rect x="1017.6" y="302" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="1050.0" y="323" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=10</text>
+<rect x="1086.4" y="302" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="1118.8000000000002" y="323" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=11</text>
+<text x="820" y="410" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">lane 31</text>
+<rect x="880.0" y="388" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="912.4" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=124</text>
+<rect x="948.8" y="388" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="981.1999999999999" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=125</text>
+<rect x="1017.6" y="388" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="1050.0" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=126</text>
+<rect x="1086.4" y="388" width="64.8" height="34" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" opacity="1"/>
+<text x="1118.8000000000002" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#065f46" font-weight="600" text-anchor="middle" xml:space="preserve">d=127</text>
+<text x="1010" y="376" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#64748b" font-weight="600" text-anchor="middle" xml:space="preserve">⋮</text>
+<line x1="1108.8000000000002" y1="195" x2="926.4" y2="226" stroke="#8b5cf6" stroke-width="1.6" marker-end="url(#ah-8b5cf6)"/>
+<line x1="942.4" y1="228" x2="1124.8000000000002" y2="204" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah-8b5cf6)"/>
+<text x="1158.8000000000002" y="218" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#4c1d95" font-weight="600" text-anchor="middle" xml:space="preserve">shuffle</text>
+<text x="820" y="448" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#4c1d95" font-weight="600" text-anchor="start" xml:space="preserve">d−1 / d+1 across lanes: __shfl_up / __shfl_down</text>
+<text x="820" y="468" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#4c1d95" font-weight="600" text-anchor="start" xml:space="preserve">min_k over 128 values: 5-step __shfl_xor butterfly</text>
+<text x="820" y="488" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">loads: 4 bytes / lane = 128 B per step (coalesced)</text>
+<text x="820" y="506" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start" xml:space="preserve">no shared memory, no __syncthreads</text>
+</svg>
